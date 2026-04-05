@@ -541,6 +541,128 @@
     color: var(--accent-warm);
   }
 
+  /* Prank Overlay */
+  .prank-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(6,6,11,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+  }
+
+  .prank-overlay.active {
+    display: flex;
+  }
+
+  .prank-content {
+    text-align: center;
+    max-width: 560px;
+    padding: 40px 24px;
+    animation: prankIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  @keyframes prankIn {
+    0% { opacity: 0; transform: scale(0.3) rotate(-8deg); }
+    60% { transform: scale(1.08) rotate(2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  .prank-jk {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 80px;
+    color: var(--accent-warm);
+    line-height: 1;
+    margin-bottom: 20px;
+    animation: wiggle 0.6s ease-in-out 0.4s 3;
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-6deg); }
+    75% { transform: rotate(6deg); }
+  }
+
+  .prank-sub {
+    font-family: var(--serif);
+    font-size: 24px;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .prank-fine {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+
+  .prank-dismiss {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0;
+    animation: fadeIn 0.5s ease 1.5s forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 768px) {
+    .prank-jk { font-size: 56px; }
+    .prank-sub { font-size: 20px; }
+  }
+
+  /* Satire Banner */
+  .satire-banner {
+    background: linear-gradient(135deg, rgba(232,167,88,0.08), rgba(217,79,61,0.06));
+    border-top: 1px solid var(--border-accent);
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .satire-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    border: 1px solid var(--border-accent);
+    border-radius: 20px;
+    padding: 6px 16px;
+    margin-bottom: 14px;
+  }
+
+  .satire-text {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .satire-text a {
+    color: var(--accent-warm);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-accent);
+    transition: border-color 0.2s;
+  }
+
+  .satire-text a:hover {
+    border-color: var(--accent-warm);
+  }
+
   /* Footer */
   .footer {
     padding: 28px 24px;
@@ -817,10 +939,30 @@
     </div>
   </div>
 
+  <!-- Satire Disclaimer -->
+  <div class="satire-banner">
+    <div class="satire-badge">Satire &middot; Parody &middot; Not Real</div>
+    <div class="satire-text">
+      This is a satirical page. There is no course, no enrollment, and no $4,997 charge.
+      This was made entirely for fun to poke at the confusing nature of AI platform terms of service.
+      Not affiliated with Anthropic in any way. Please don't sue us &mdash; we genuinely don't know if we're allowed to ask you not to.
+    </div>
+  </div>
+
   <!-- Footer -->
   <div class="footer">
-    This is a parody. Not affiliated with Anthropic. We have no idea what's allowed either. Please don't sue us.<br>
+    A parody by people who still haven't read the full TOS.<br>
     &copy; 2026 Definitely Not Legal Advice LLC &middot; All Rights Reserved (we think)
+  </div>
+
+  <!-- Prank Overlay -->
+  <div class="prank-overlay" id="prankOverlay" onclick="closePrank()">
+    <div class="prank-content">
+      <div class="prank-jk">JUST KIDDING</div>
+      <div class="prank-sub">There is no course. There never was a course.<br>You almost paid $4,997 to read a TOS.</div>
+      <div class="prank-fine">Your credit card was not charged.<br>Your dignity, however, is non-refundable.</div>
+      <div class="prank-dismiss">click anywhere to return to your confusion</div>
+    </div>
   </div>
 
   <script>
@@ -837,6 +979,20 @@
       totalSecs--;
     }
     setInterval(tick, 1000);
+
+    // Prank on CTA click
+    document.querySelectorAll('.cta-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('prankOverlay').classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closePrank() {
+      document.getElementById('prankOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+    }
   </script>
 
 </body>
